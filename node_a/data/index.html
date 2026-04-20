@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mesh Dashboard — AI MESH</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <h2 id="node-title">AI MESH — Connecting...</h2>
+
+  <nav>
+    <a href="/" class="active">Mesh</a>
+    <a href="/network.html">Network</a>
+  </nav>
+
+  <!-- Node info bar -->
+  <div class="card">
+    <div class="meta-line">
+      <span id="badge-mode" class="badge badge-mesh">MESH</span>
+      <span class="meta-item">
+        <span class="meta-label">IP: </span>
+        <span id="meta-ip">—</span>
+      </span>
+      <span class="meta-item">
+        <span class="meta-label">MAC: </span>
+        <span id="meta-mac">—</span>
+      </span>
+      <span class="meta-item">
+        <span class="meta-label">Uptime: </span>
+        <span id="meta-uptime">—</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Link statistics — populated dynamically, adapts to each node type -->
+  <div class="card">
+    <div class="card-title">Link Statistics</div>
+    <div class="stats-row" id="stats-row"></div>
+  </div>
+
+  <!-- Group Broadcast — Week 4 -->
+  <div class="card">
+    <div class="card-title">Group Broadcast</div>
+    <p style="font-size:11px;color:var(--muted);margin:0 0 8px">Send to all nodes simultaneously. Delivery confirmed per node via ESP-NOW ACK + blockchain proof.</p>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <input type="text" id="bcast-msg" placeholder="Broadcast message to all nodes..."
+             style="flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text);
+                    padding:7px 10px;border-radius:6px;font-family:inherit;font-size:12px;outline:none">
+      <button id="bcast-btn" onclick="sendBroadcastMsg()"
+              style="background:var(--accent);color:#fff;border:none;padding:7px 16px;
+                     border-radius:6px;cursor:pointer;font-family:inherit;font-size:12px;white-space:nowrap">
+        Send All
+      </button>
+    </div>
+    <div id="bcast-status" style="font-size:12px;min-height:18px"></div>
+  </div>
+
+  <!-- Live serial log -->
+  <div class="card">
+    <div class="card-title">Live Log</div>
+    <div class="log-box" id="log-box"></div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>initMeshDashboard();</script>
+
+</body>
+</html>

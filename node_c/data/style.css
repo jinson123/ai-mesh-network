@@ -1,0 +1,209 @@
+/* ══════════════════════════════════════════════════════════════
+   AI MESH  —  Shared Stylesheet
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg:       #0d1117;
+  --surface:  #161b22;
+  --border:   #30363d;
+  --border2:  #21262d;
+  --text:     #c9d1d9;
+  --muted:    #8b949e;
+  --accent:   #58a6ff;
+  --green:    #2ea043;
+  --yellow:   #d29922;
+  --red:      #f85149;
+  --blue-bg:  #1f6feb;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  padding: 16px;
+  min-height: 100vh;
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+h2 {
+  color: var(--accent);
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+/* ── Navigation ─────────────────────────────────────────────── */
+nav {
+  margin-bottom: 14px;
+}
+
+nav a {
+  color: var(--muted);
+  margin-right: 20px;
+  text-decoration: none;
+  font-size: 13px;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+nav a:hover  { color: var(--accent); }
+
+nav a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-weight: bold;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 10px;
+}
+
+/* ── Meta line ──────────────────────────────────────────────── */
+.meta-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.meta-item   { font-size: 12px; }
+.meta-label  { color: var(--muted); }
+
+/* ── Badge ──────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+}
+
+.badge-mesh { background: var(--blue-bg); color: #fff; }
+.badge-wifi { background: var(--green);   color: #fff; }
+
+/* ── Stats row ──────────────────────────────────────────────── */
+.stats-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  flex: 1;
+  min-width: 80px;
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 10px 8px;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ── Log box ────────────────────────────────────────────────── */
+.log-box {
+  height: 280px;
+  overflow-y: auto;
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 10px;
+  margin-top: 10px;
+  scroll-behavior: smooth;
+}
+
+/* ── Feature list (Network page) ────────────────────────────── */
+.feature-list { list-style: none; }
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border2);
+}
+
+.feature-item:last-child { border-bottom: none; }
+
+.feature-icon {
+  font-size: 20px;
+  min-width: 28px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.feature-title {
+  font-weight: bold;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.feature-desc {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.5;
+}
+
+.feature-week {
+  display: inline-block;
+  background: var(--border2);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* ── WiFi status bar ────────────────────────────────────────── */
+.status-bar {
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.status-connected    { background: #0d2e1a; border: 1px solid var(--green); }
+.status-disconnected { background: #2d1f00; border: 1px solid var(--yellow); }
+
+/* ── Colour utilities ───────────────────────────────────────── */
+.text-green  { color: var(--green)  !important; }
+.text-yellow { color: var(--yellow) !important; }
+.text-red    { color: var(--red)    !important; }
+.text-accent { color: var(--accent) !important; }
+.text-muted  { color: var(--muted)  !important; }

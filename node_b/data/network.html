@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Dashboard — AI MESH</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    /* ── Tabs ── */
+    .tabs { display:flex; gap:4px; margin-bottom:12px; flex-wrap:wrap; }
+    .tab-btn {
+      background:var(--surface); border:1px solid var(--border); color:var(--muted);
+      padding:7px 16px; border-radius:6px; cursor:pointer; font-family:inherit;
+      font-size:12px; transition:all 0.15s;
+    }
+    .tab-btn:hover  { color:var(--text); border-color:var(--accent); }
+    .tab-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .tab-pane { display:none; }
+    .tab-pane.active { display:block; }
+    /* ── Form elements ── */
+    input[type=text], input[type=password], input[type=file] {
+      width:100%; background:var(--bg); border:1px solid var(--border);
+      color:var(--text); padding:8px 10px; border-radius:6px;
+      font-family:inherit; font-size:12px; margin-bottom:8px;
+    }
+    input[type=text]:focus, input[type=password]:focus { outline:none; border-color:var(--accent); }
+    button {
+      background:var(--accent); color:#fff; border:none; padding:8px 16px;
+      border-radius:6px; cursor:pointer; font-family:inherit; font-size:12px;
+    }
+    button:hover { opacity:0.85; }
+    .btn-sm { padding:4px 10px; font-size:11px; }
+    .btn-ghost {
+      background:transparent; color:var(--accent);
+      border:1px solid var(--accent); padding:6px 14px;
+    }
+    /* ── Blockchain table ── */
+    table { width:100%; border-collapse:collapse; font-size:11px; margin-top:10px; }
+    th { color:var(--muted); text-align:left; padding:4px 8px; border-bottom:1px solid var(--border); font-size:10px; text-transform:uppercase; }
+    td { padding:5px 8px; border-bottom:1px solid var(--border2); vertical-align:middle; }
+    tr:hover td { background:var(--border2); }
+    /* ── Misc ── */
+    .row-2 { display:flex; gap:8px; }
+    .row-2 > * { flex:1; }
+    code { background:var(--border2); padding:2px 5px; border-radius:4px; font-size:11px; }
+    pre  { background:var(--bg); border:1px solid var(--border2); padding:8px; border-radius:6px; font-size:11px; overflow-x:auto; }
+    .hint { font-size:11px; color:var(--muted); margin-bottom:8px; line-height:1.5; }
+  </style>
+</head>
+<body>
+
+  <h2 id="node-title">AI MESH — Loading...</h2>
+  <nav>
+    <a href="/">Mesh</a>
+    <a href="/network.html" class="active">Network</a>
+  </nav>
+
+  <!-- Status bar -->
+  <div class="card">
+    <div class="meta-line">
+      <span id="badge-mode" class="badge badge-mesh">MESH</span>
+    </div>
+    <div id="wifi-status" class="status-bar status-disconnected" style="margin-top:8px">Checking...</div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="security">🔐 Security</button>
+    <button class="tab-btn" data-tab="files">📁 Files (IPFS)</button>
+    <button class="tab-btn" data-tab="ledger">⛓ Blockchain</button>
+  </div>
+
+  <!-- ── Security Tab ── -->
+  <div id="tab-security" class="tab-pane active">
+
+    <div class="card">
+      <div class="card-title">Encryption Key</div>
+      <p class="hint">Set a shared passphrase known to all nodes. Used for AES-256-GCM file encryption and HMAC node identity. Never sent to the ESP32 — stays in your browser only.</p>
+      <input type="password" id="inp-passphrase" placeholder="Enter shared mesh passphrase...">
+      <button onclick="setupKey()">Derive AES-256 Key</button>
+      <div style="margin-top:8px" id="st-key"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Node Identity (HMAC-SHA256)</div>
+      <div id="node-hmac" class="hint">Set key first to generate identity tag</div>
+    </div>
+
+  </div>
+
+  <!-- ── Files Tab ── -->
+  <div id="tab-files" class="tab-pane">
+
+    <div class="card">
+      <div class="card-title">Pinata API Keys</div>
+      <p class="hint">Get free keys at pinata.cloud — stored in browser localStorage, never sent to ESP32.</p>
+      <div class="row-2">
+        <input type="text"     id="inp-pkey" placeholder="API Key">
+        <input type="password" id="inp-psec" placeholder="API Secret">
+      </div>
+      <button onclick="savePinataKeys()">Save Keys</button>
+      <span style="margin-left:8px" id="st-pinata"></span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Upload &amp; Encrypt File</div>
+      <p class="hint">File is encrypted with AES-256-GCM in your browser before leaving. Only the encrypted blob reaches IPFS. The CID is then broadcast to all mesh nodes.</p>
+      <input type="file" id="inp-file">
+      <button onclick="uploadFile()">Encrypt &amp; Upload to IPFS</button>
+      <div style="margin-top:8px" id="st-upload"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">CID Inbox — Received from Mesh</div>
+      <div id="cid-inbox" class="hint">Loading...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Download &amp; Decrypt</div>
+      <p class="hint">Paste a CID received from the mesh. File is fetched from IPFS and decrypted locally.</p>
+      <input type="text" id="inp-cid" placeholder="QmXxx... (CID from mesh)">
+      <button onclick="downloadDecrypt()">Fetch &amp; Decrypt</button>
+      <div style="margin-top:8px" id="st-dl"></div>
+    </div>
+
+  </div>
+
+  <!-- ── Blockchain Tab ── -->
+  <div id="tab-ledger" class="tab-pane">
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div class="card-title" style="margin:0">Local Blockchain Ledger</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span id="verify-result"></span>
+          <button class="btn-ghost" onclick="verifyChain()">Verify Chain</button>
+          <button class="btn-ghost" onclick="loadBlockchain()">Refresh</button>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:8px">Every message sent, received, relayed, or CID shared is recorded as a tamper-evident block. Each block contains the SHA-256 hash of the previous block.</p>
+      <div id="bc-table"><span class="text-muted">Loading...</span></div>
+    </div>
+
+  </div>
+
+  <script src="/app.js"></script>
+  <script src="/crypto.js"></script>
+  <script src="/ipfs.js"></script>
+  <script src="/network.js"></script>
+  <script>initNetworkDashboard();</script>
+
+</body>
+</html>

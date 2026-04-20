@@ -1,0 +1,12 @@
+EMERGENCY MESH NETWORK - AI MESH PROJECT
+==========================================
+Node A : Relay Hub       (MAC: 00:70:07:2D:31:0C)
+Node B : ML Endpoint     (MAC: B0:CB:D8:9B:C6:04)
+Node C : Endpoint        (MAC: A4:F0:0F:6E:29:D8)
+
+MESSAGE: This file was uploaded to IPFS via Pinata
+and the CID was broadcast across the ESP-NOW mesh network.
+
+Proof of concept: Decentralized emergency communication
+using ESP32 + ESP-NOW + IPFS + Blockchain ledger.
+==========================================
